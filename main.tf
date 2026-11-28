@@ -1,17 +1,15 @@
-resource "aws_instance" "main"{
+resource "aws_instance" "main" {
     instance_type = var.instance_type
-    ami = aws-data.aws_ami.bhargava.id
-    vpc_security_group_ids = [
-        "aws_security_group.main_sg.id"
-    ]
-    tags = merge(
-      var.ec2_tags,
-      local.Name
-    )
-    {
-       Name = "${var.project}-${var.environment}-test" 
-    }
+    ami = data.aws_ami.bhargava.id
+    vpc_security_group_ids = [ aws_security_group.main_sg.id ]
     
+    tags = merge (
+      var.ec2_tags,
+      local.common_tags,
+        {
+         Name = "${var.project}-${var.environment}-test" 
+        }
+    )
 }
 
 
