@@ -27,5 +27,5 @@ output "Instance_id" {
 }
 
 output "Instance" {
-    value = aws_instance.main.tags
+    value = aws_instance.main.tags.Name
 }
